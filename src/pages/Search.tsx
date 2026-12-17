@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import Layout from '../components/Layout/Layout';
 import NewsCard from '../components/NewsCard';
 import LoadingCard from '../components/LoadingCard';
@@ -35,14 +35,7 @@ export default function Search() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Perform search when debounced query changes
-  useEffect(() => {
-    if (debouncedQuery.trim()) {
-      performSearch();
-    }
-  }, [debouncedQuery, selectedCategory]);
-
-  const performSearch = async () => {
+  const performSearch = useCallback(async () => {
     if (!debouncedQuery.trim()) {
       return;
     }
@@ -64,7 +57,14 @@ export default function Search() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [debouncedQuery, selectedCategory]);
+
+  // Perform search when debounced query changes
+  useEffect(() => {
+    if (debouncedQuery.trim()) {
+      performSearch();
+    }
+  }, [debouncedQuery, performSearch]);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();

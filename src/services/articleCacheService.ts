@@ -27,9 +27,9 @@ function getArticleCache(): Record<string, NewsArticle> {
     const data = sessionStorage.getItem(CACHE_KEY);
     if (!data) return {};
     
-    const parsed = JSON.parse(data);
+    const parsed = JSON.parse(data) as Record<string, NewsArticle & { publishedAt: string | Date }>;
     // Convert date strings back to Date objects
-    Object.values(parsed).forEach((article: any) => {
+    Object.values(parsed).forEach((article) => {
       article.publishedAt = new Date(article.publishedAt);
     });
     return parsed;

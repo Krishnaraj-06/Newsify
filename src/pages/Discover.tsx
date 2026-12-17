@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import Layout from '../components/Layout/Layout';
 import NewsCard from '../components/NewsCard';
@@ -27,7 +27,7 @@ export default function Discover() {
   const [recentAnalysis, setRecentAnalysis] = useState<AnalysisHistoryItem[]>([]);
   const [savedStories, setSavedStories] = useState<SavedStory[]>([]);
 
-  const loadNews = async () => {
+  const loadNews = useCallback(async () => {
     try {
       setLoading(true);
       setError(null);
@@ -49,11 +49,11 @@ export default function Discover() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [selectedCategory]);
 
   useEffect(() => {
     loadNews();
-  }, [selectedCategory]);
+  }, [loadNews]);
 
   useEffect(() => {
     // Load recent analysis and saved stories from storage
